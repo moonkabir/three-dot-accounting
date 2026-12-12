@@ -34,20 +34,20 @@
         .product-card:active { transform: scale(0.97); }
     </style>
 </head>
-<body class="bg-slate-100 text-slate-800 antialiased font-sans h-screen flex flex-col overflow-hidden select-none">
+<body class="bg-slate-100 text-slate-800 antialiased font-sans min-h-screen lg:h-screen flex flex-col lg:overflow-hidden select-none">
     <!-- Top POS Navbar -->
-    <header class="bg-slate-900 text-white px-5 py-3 flex items-center justify-between border-b border-slate-800 shadow-md flex-shrink-0 z-20">
+    <header class="bg-slate-900 text-white px-3 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between gap-2 border-b border-slate-800 shadow-md flex-shrink-0 z-30">
         <!-- Brand & Terminal Info -->
-        <div class="flex items-center gap-4">
-            <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 hover:opacity-90 transition-opacity" title="Back to Dashboard">
-                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-violet-500 flex items-center justify-center font-black text-white text-base shadow">
+        <div class="flex items-center gap-3 min-w-0">
+            <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5 hover:opacity-90 transition-opacity min-w-0" title="Back to Dashboard">
+                <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-indigo-500 to-violet-500 flex items-center justify-center font-black text-white text-sm sm:text-base shadow flex-shrink-0">
                     3•
                 </div>
-                <div>
-                    <div class="font-bold text-sm tracking-tight leading-none text-white">{{ $settings['shop_name'] ?? 'Three Dot Mart' }}</div>
-                    <div class="text-[11px] text-emerald-400 font-semibold tracking-wider uppercase flex items-center gap-1.5 mt-0.5">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                        POS Terminal #01
+                <div class="min-w-0">
+                    <div class="font-bold text-xs sm:text-sm tracking-tight leading-none text-white truncate">{{ $settings['shop_name'] ?? 'Three Dot Mart' }}</div>
+                    <div class="text-[10px] sm:text-[11px] text-emerald-400 font-semibold tracking-wider uppercase flex items-center gap-1.5 mt-0.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse flex-shrink-0"></span>
+                        <span class="truncate">POS Terminal #01</span>
                     </div>
                 </div>
             </a>
@@ -63,7 +63,7 @@
         </div>
 
         <!-- Right Quick Actions -->
-        <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
             <div class="text-right hidden sm:block">
                 <div class="text-xs font-bold text-slate-200" id="liveClock">--:--:--</div>
                 <div class="text-[11px] text-slate-400">{{ date('M d, Y') }}</div>
@@ -71,28 +71,43 @@
 
             <div class="h-6 w-px bg-slate-800 hidden sm:block"></div>
 
-            <div class="flex items-center gap-2">
-                <a href="{{ route('customer-bills.index') }}" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-medium transition-colors">
-                    Bills List
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <a href="{{ route('customer-bills.index') }}" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-[11px] sm:text-xs font-medium transition-colors whitespace-nowrap">
+                    Bills
                 </a>
-                <a href="{{ route('dashboard') }}" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-sm transition-all flex items-center gap-1.5">
+                <a href="{{ route('dashboard') }}" class="px-2.5 sm:px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] sm:text-xs font-semibold shadow-sm transition-all flex items-center gap-1.5 whitespace-nowrap">
                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-                    <span>Dashboard</span>
+                    <span class="hidden sm:inline">Dashboard</span>
                 </a>
             </div>
         </div>
     </header>
 
+    <!-- Mobile View Switcher (Products vs Cart) -->
+    <div class="lg:hidden sticky top-0 z-20 bg-white border-b border-slate-200 grid grid-cols-2 shadow-sm flex-shrink-0">
+        <button type="button" id="mobileTabProducts" onclick="switchMobileTab('products')"
+            class="py-2.5 px-3 text-xs font-bold text-indigo-600 border-b-2 border-indigo-600 bg-indigo-50/50 flex items-center justify-center gap-1.5 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+            <span>Products</span>
+        </button>
+        <button type="button" id="mobileTabCart" onclick="switchMobileTab('cart')"
+            class="py-2.5 px-3 text-xs font-semibold text-slate-600 border-b-2 border-transparent flex items-center justify-center gap-1.5 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+            <span>Cart & Checkout</span>
+            <span id="mobileCartBadge" class="px-1.5 py-0.5 rounded-full text-[10px] font-black bg-slate-200 text-slate-700 min-w-[20px] text-center">0</span>
+        </button>
+    </div>
+
     <!-- Main POS Screen Layout (2 Columns: Left = Product Catalog, Right = Cart & Fast Checkout) -->
-    <div class="flex-1 flex flex-col lg:flex-row overflow-hidden">
+    <div class="flex-1 flex flex-col lg:flex-row lg:overflow-hidden">
         <!-- LEFT COLUMN: Product Catalog & Search Filter -->
-        <section class="flex-1 flex flex-col bg-slate-50 border-r border-slate-200 overflow-hidden">
+        <section id="productCatalogSection" class="flex-1 flex flex-col bg-slate-50 lg:border-r border-slate-200 lg:overflow-hidden">
             <!-- Search & Category Filters Bar -->
-            <div class="p-4 bg-white border-b border-slate-200 space-y-3 flex-shrink-0">
-                <div class="flex items-center gap-3">
+            <div class="p-3 sm:p-4 bg-white border-b border-slate-200 flex-shrink-0">
+                <div class="flex flex-col md:flex-row md:items-center gap-2.5 md:gap-3">
                     <!-- Mobile Search Input -->
-                    <div class="relative flex-1 md:hidden">
-                        <input type="text" id="mobileSearchInput" placeholder="Search product or SKU..."
+                    <div class="relative w-full md:hidden">
+                        <input type="text" id="mobileSearchInput" placeholder="Search product or scan SKU..."
                             class="w-full bg-slate-50 pl-9 pr-3 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-indigo-500 focus:outline-none">
                         <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
                     </div>
@@ -114,10 +129,12 @@
             </div>
 
             <!-- Product Cards Grid -->
-            <div class="flex-1 p-4 overflow-y-auto">
-                <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3.5">
+            <div class="flex-1 p-3 sm:p-4 lg:overflow-y-auto">
+                <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-3 sm:gap-3.5">
                     @forelse ($items as $item)
-                        <div class="product-card bg-white rounded-2xl p-3.5 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-indigo-400 transition-all cursor-pointer flex flex-col justify-between relative group"
+                        <div class="product-card touch-manipulation bg-white rounded-2xl p-3 sm:p-3.5 border border-slate-200/90 shadow-sm hover:shadow-md hover:border-indigo-400 transition-all cursor-pointer flex flex-col justify-between relative group"
+                             role="button"
+                             tabindex="0"
                              data-id="{{ $item->id }}"
                              data-sku="{{ strtolower($item->sku) }}"
                              data-name="{{ strtolower($item->name) }}"
@@ -125,10 +142,11 @@
                              data-price="{{ $item->selling_price }}"
                              data-stock="{{ $item->stock_quantity }}"
                              data-unit="{{ $item->unit }}"
-                             onclick="addToCart({{ $item->id }})">
+                             onclick="addToCart({{ $item->id }})"
+                             onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); addToCart({{ $item->id }}); }">
 
                             <!-- Stock Indicator Badge -->
-                            <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center justify-between gap-1 mb-2">
                                 <span class="text-[10px] font-mono px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 font-medium truncate max-w-[100px]">
                                     {{ $item->sku }}
                                 </span>
@@ -160,9 +178,12 @@
                                 <div class="text-sm font-black text-slate-900 font-mono">
                                     {{ $settings['currency_symbol'] ?? '$' }}{{ number_format($item->selling_price, 2) }}
                                 </div>
-                                <span class="w-7 h-7 rounded-xl bg-indigo-50 group-hover:bg-indigo-600 text-indigo-600 group-hover:text-white flex items-center justify-center transition-colors">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
-                                </span>
+                                <div class="flex items-center gap-1.5">
+                                    <span id="cardQty-{{ $item->id }}" class="hidden px-1.5 py-0.5 rounded-md bg-indigo-600 text-white text-[10px] font-black font-mono"></span>
+                                    <span class="w-7 h-7 rounded-xl bg-indigo-50 group-hover:bg-indigo-600 text-indigo-600 group-hover:text-white flex items-center justify-center transition-colors">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"></path></svg>
+                                    </span>
+                                </div>
                             </div>
                         </div>
                     @empty
@@ -178,10 +199,23 @@
                     <p class="text-xs font-medium">No products match your search or filter.</p>
                 </div>
             </div>
+
+            <!-- Mobile Sticky Bottom Cart Summary Bar -->
+            <div class="lg:hidden sticky bottom-0 z-20 bg-slate-900 text-white px-4 py-3 flex items-center justify-between gap-3 border-t border-slate-800 shadow-lg">
+                <div class="min-w-0">
+                    <div class="text-[11px] text-slate-400 leading-tight" id="mobileBarCount">0 items in cart</div>
+                    <div class="text-base font-black font-mono text-emerald-400 leading-tight" id="mobileBarTotal">{{ $settings['currency_symbol'] ?? '$' }}0.00</div>
+                </div>
+                <button type="button" onclick="switchMobileTab('cart')"
+                    class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-bold text-xs shadow flex items-center gap-1.5 flex-shrink-0 transition-colors">
+                    <span>View Cart</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path></svg>
+                </button>
+            </div>
         </section>
 
         <!-- RIGHT COLUMN: Live Cart, Customer Selector & Checkout -->
-        <section class="w-full lg:w-[440px] xl:w-[480px] bg-white flex flex-col h-full border-t lg:border-t-0 shadow-lg flex-shrink-0 z-10">
+        <section id="cartSection" class="hidden lg:flex w-full lg:w-[440px] xl:w-[480px] bg-white flex-col lg:h-full border-t lg:border-t-0 shadow-lg flex-shrink-0 z-10">
             <!-- Customer Picker Header -->
             <div class="p-4 border-b border-slate-200 bg-slate-50/70 flex items-center gap-2 flex-shrink-0">
                 <div class="relative flex-1">
@@ -207,14 +241,17 @@
             </div>
 
             <!-- Cart Items Container (Scrollable) -->
-            <div class="flex-1 overflow-y-auto p-4 space-y-2.5" id="cartContainer">
+            <div class="lg:flex-1 lg:overflow-y-auto p-4 space-y-2.5" id="cartContainer">
                 <!-- Empty Cart State -->
-                <div id="emptyCartView" class="h-full flex flex-col items-center justify-center text-center py-16 text-slate-400">
+                <div id="emptyCartView" class="lg:h-full flex flex-col items-center justify-center text-center py-10 lg:py-16 text-slate-400">
                     <div class="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center mb-3">
                         <svg class="w-7 h-7 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
                     </div>
                     <div class="font-bold text-xs text-slate-600">Cart is Empty</div>
                     <div class="text-[11px] text-slate-400 mt-0.5">Click any product or scan SKU to add items</div>
+                    <button type="button" onclick="switchMobileTab('products')" class="lg:hidden mt-4 px-4 py-2 rounded-xl bg-indigo-600 text-white font-semibold text-xs shadow-sm">
+                        + Browse Products
+                    </button>
                 </div>
 
                 <!-- Items will be injected dynamically by JavaScript -->
@@ -450,44 +487,76 @@
             applyProductFilters();
         }
 
+        // Mobile View Switcher (Products vs Cart)
+        function switchMobileTab(tab) {
+            const productsSection = document.getElementById('productCatalogSection');
+            const cartSection = document.getElementById('cartSection');
+            const tabProducts = document.getElementById('mobileTabProducts');
+            const tabCart = document.getElementById('mobileTabCart');
+
+            if (tab === 'cart') {
+                productsSection.classList.add('hidden', 'lg:flex');
+                cartSection.classList.remove('hidden');
+
+                tabCart.className = 'py-2.5 px-3 text-xs font-bold text-indigo-600 border-b-2 border-indigo-600 bg-indigo-50/50 flex items-center justify-center gap-1.5 transition-colors';
+                tabProducts.className = 'py-2.5 px-3 text-xs font-semibold text-slate-600 border-b-2 border-transparent flex items-center justify-center gap-1.5 transition-colors';
+            } else {
+                productsSection.classList.remove('hidden');
+                cartSection.classList.add('hidden', 'lg:flex');
+
+                tabProducts.className = 'py-2.5 px-3 text-xs font-bold text-indigo-600 border-b-2 border-indigo-600 bg-indigo-50/50 flex items-center justify-center gap-1.5 transition-colors';
+                tabCart.className = 'py-2.5 px-3 text-xs font-semibold text-slate-600 border-b-2 border-transparent flex items-center justify-center gap-1.5 transition-colors';
+            }
+        }
+
         // Live Search & Barcode Scan Filter
         const searchInput = document.getElementById('barcodeScannerInput');
         const mobileSearch = document.getElementById('mobileSearchInput');
 
-        if (searchInput) searchInput.addEventListener('input', applyProductFilters);
-        if (mobileSearch) mobileSearch.addEventListener('input', () => {
-            searchInput.value = mobileSearch.value;
-            applyProductFilters();
-        });
+        function handleSearchEnter(e, inputEl) {
+            if (e.key !== 'Enter') return;
+            e.preventDefault();
+            const query = inputEl.value.trim().toLowerCase();
+            if (!query) return;
 
-        // Barcode enter key trigger
-        if (searchInput) {
-            searchInput.addEventListener('keydown', function(e) {
-                if (e.key === 'Enter') {
-                    e.preventDefault();
-                    const query = this.value.trim().toLowerCase();
-                    if (!query) return;
-
-                    // Match exact SKU first
-                    for (let id in catalog) {
-                        if (catalog[id].sku.toLowerCase() === query) {
-                            addToCart(catalog[id].id);
-                            this.value = '';
-                            applyProductFilters();
-                            return;
-                        }
-                    }
-
-                    // Otherwise match first visible item
-                    const firstVisible = document.querySelector('.product-card:not(.hidden)');
-                    if (firstVisible) {
-                        const pid = parseInt(firstVisible.getAttribute('data-id'));
-                        addToCart(pid);
-                        this.value = '';
-                        applyProductFilters();
-                    }
+            // Match exact SKU first
+            for (let id in catalog) {
+                if (catalog[id].sku.toLowerCase() === query) {
+                    addToCart(catalog[id].id);
+                    inputEl.value = '';
+                    if (searchInput && inputEl !== searchInput) searchInput.value = '';
+                    if (mobileSearch && inputEl !== mobileSearch) mobileSearch.value = '';
+                    applyProductFilters();
+                    return;
                 }
+            }
+
+            // Otherwise match first visible item
+            const firstVisible = document.querySelector('.product-card:not(.hidden)');
+            if (firstVisible) {
+                const pid = parseInt(firstVisible.getAttribute('data-id'));
+                addToCart(pid);
+                inputEl.value = '';
+                if (searchInput && inputEl !== searchInput) searchInput.value = '';
+                if (mobileSearch && inputEl !== mobileSearch) mobileSearch.value = '';
+                applyProductFilters();
+            }
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener('input', () => {
+                if (mobileSearch) mobileSearch.value = searchInput.value;
+                applyProductFilters();
             });
+            searchInput.addEventListener('keydown', (e) => handleSearchEnter(e, searchInput));
+        }
+
+        if (mobileSearch) {
+            mobileSearch.addEventListener('input', () => {
+                if (searchInput) searchInput.value = mobileSearch.value;
+                applyProductFilters();
+            });
+            mobileSearch.addEventListener('keydown', (e) => handleSearchEnter(e, mobileSearch));
         }
 
         function applyProductFilters() {
@@ -645,6 +714,28 @@
             }
 
             renderCartSummary();
+            syncProductCardBadges();
+        }
+
+        function syncProductCardBadges() {
+            const qtyById = {};
+            cart.forEach(c => {
+                qtyById[c.id] = c.quantity;
+            });
+
+            document.querySelectorAll('.product-card').forEach(card => {
+                const pid = parseInt(card.getAttribute('data-id'));
+                const badge = document.getElementById('cardQty-' + pid);
+                if (!badge) return;
+                const qty = qtyById[pid] || 0;
+                if (qty > 0) {
+                    badge.textContent = '×' + qty;
+                    badge.classList.remove('hidden');
+                } else {
+                    badge.textContent = '';
+                    badge.classList.add('hidden');
+                }
+            });
         }
 
         // Calculate Totals & Summary
@@ -678,6 +769,25 @@
             document.getElementById('cartUnits').textContent = totals.units;
             document.getElementById('posSubtotal').textContent = currency + totals.subtotal.toFixed(2);
             document.getElementById('posGrandTotal').textContent = currency + totals.grandTotal.toFixed(2);
+
+            const mobileBadge = document.getElementById('mobileCartBadge');
+            if (mobileBadge) {
+                mobileBadge.textContent = totals.units;
+                if (totals.units > 0) {
+                    mobileBadge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-600 text-white min-w-[20px] text-center';
+                } else {
+                    mobileBadge.className = 'px-1.5 py-0.5 rounded-full text-[10px] font-black bg-slate-200 text-slate-700 min-w-[20px] text-center';
+                }
+            }
+
+            const mobileBarCount = document.getElementById('mobileBarCount');
+            const mobileBarTotal = document.getElementById('mobileBarTotal');
+            if (mobileBarCount) {
+                mobileBarCount.textContent = `${totals.count} item${totals.count === 1 ? '' : 's'} (${totals.units} unit${totals.units === 1 ? '' : 's'})`;
+            }
+            if (mobileBarTotal) {
+                mobileBarTotal.textContent = currency + totals.grandTotal.toFixed(2);
+            }
 
             renderChange();
         }
@@ -837,7 +947,8 @@
 
         function closeSuccessModal() {
             document.getElementById('saleSuccessModal').classList.add('hidden');
-            if (searchInput) searchInput.focus();
+            switchMobileTab('products');
+            if (searchInput && searchInput.offsetParent !== null) searchInput.focus();
         }
 
         // Quick add customer via API
